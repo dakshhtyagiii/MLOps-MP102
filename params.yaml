@@ -1,0 +1,49 @@
+data:
+  train_path: data/raw/train.csv
+  later_path: data/raw/later.csv
+  holdout_path: data/raw/holdout_features.csv
+  cleaned_train_path: data/cleaned_train.csv
+
+features:
+  numeric:
+    - flats_occupied
+    - temp_c
+    - garden_area_m2
+    - tank_level_morning_pct
+    - leak_complaints
+    - supply_hours
+  categorical:
+    - supply_source
+    - tower
+  target: litres_per_day
+  group_col: tower
+  date_col: date
+  id_col: record_id
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment_name: mp102-water-demand
+  registered_model_name: mp102-water-demand-model
+
+model:
+  random_state: 42
+  candidates:
+    - name: ridge
+      alpha: 1.0
+    - name: random_forest
+      n_estimators: 200
+      max_depth: 12
+    - name: gradient_boosting
+      n_estimators: 200
+      learning_rate: 0.05
+      max_depth: 4
+
+monitoring:
+  psi_bins: 10
+  retrain_split_ratio: 0.7
+  promotion_min_improvement: 0.12
+
+artifacts:
+  model_path: models/model.joblib
+  findings_path: reports/findings.yaml
+  predictions_path: predictions/holdout_predictions.csv
