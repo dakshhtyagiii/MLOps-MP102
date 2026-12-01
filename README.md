@@ -9,8 +9,6 @@
 | Enrolment No. | Name |
 |---|---|
 | S24CSEU0847 | DakshTyagi |
-| S24CSEU0497 | ShauryaNigam |
-| S24CSEU2414 | PrakharGarg |
 
 ## Pipeline Overview
 
